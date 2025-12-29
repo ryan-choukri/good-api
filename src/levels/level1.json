@@ -1,0 +1,43 @@
+{
+  "id": "level_storyteller_01",
+  "shortTitle": "Destitution de president",
+  "title": "Destitue le president !",
+  "cells": 2,
+  "cardsCaracter": [
+    { "id": "macron", "label": "Macron", "type": "character" },
+    { "id": "melenchon", "label": "Mélenchon", "type": "character" }
+  ],
+  "cardsPlace": [
+    {
+      "id": "eviction",
+      "label": "Eviction",
+      "type": "location",
+      "slots": {
+        "positions": ["left", "right"],
+        "maxCharacters": 2,
+        "rules": "Le personnage à gauche doit être plus populaire que celui à droite pour réussir la destitution"
+      }
+    },
+    {
+      "id": "popularite",
+      "label": "Popularité",
+      "type": "location",
+      "slots": {
+        "maxCharacters": 1,
+        "rules": "Détermine quel personnage peut destituer le président actuel"
+      }
+    }
+  ],
+  "victoryStates": [
+    {
+      "cell-2": {
+        "location": "eviction",
+        "characters": [
+          { "id": "macron", "position": "right" },
+          { "id": "melenchon", "position": "left" }
+        ]
+      },
+      "cell-1": { "location": "popularite", "characters": [{ "id": "melenchon" }] }
+    }
+  ]
+}
